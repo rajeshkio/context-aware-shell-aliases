@@ -61,7 +61,7 @@ show_context_aliases() {
     fi
     
     # Check Terraform context
-    if [ -f "main.tf" ] || [ -f "*.tf" ] 2>/dev/null; then
+    if [ -f "main.tf" ] || compgen -G "*.tf" > /dev/null 2>&1; then
         aliases_to_show+=("Terraform: tf (terraform) | tfa (apply) | tfp (plan)")
         context_found=true
     fi
